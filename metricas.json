@@ -1,0 +1,64 @@
+{
+  "features": [
+    "entidad",
+    "plantel",
+    "carrera",
+    "genero",
+    "sector",
+    "empresa_formal",
+    "mes"
+  ],
+  "linea_sueldo": 10000,
+  "tasa_nacional": 0.17725929054054054,
+  "metricas_cv": {
+    "accuracy": 0.8792228200148783,
+    "balanced_accuracy": 0.6889857434334041,
+    "precision": 0.8399078903305351,
+    "recall": 0.39426853826107566,
+    "f1": 0.536076287730064,
+    "roc_auc": 0.8760423978160007
+  },
+  "desv_cv": {
+    "accuracy": 0.003703930872749276,
+    "balanced_accuracy": 0.011050957011221628,
+    "precision": 0.023410259696435676,
+    "recall": 0.02333771042739202,
+    "f1": 0.021123481520558016,
+    "roc_auc": 0.007608535402771877
+  },
+  "accuracy_base": 0.8227407198959078,
+  "accuracy_sin_mes": 0.8762662818008822,
+  "accuracy_oof": 0.8795396959459459,
+  "auc_oof": 0.8777857023686213,
+  "matriz_confusion": [
+    [
+      7665,
+      128
+    ],
+    [
+      1013,
+      666
+    ]
+  ],
+  "importancias": {
+    "plantel": 0.1133,
+    "entidad": 0.0932,
+    "mes": 0.0293,
+    "carrera": 0.0135,
+    "sector": 0.0123,
+    "genero": 0.0117,
+    "empresa_formal": 0.0031
+  },
+  "bitacora_limpieza": [
+    "Registros con carrera inválida eliminados: 1",
+    "Periodo homologado a mes (1-12): 12 formatos distintos -> 12 meses",
+    "Egresados que siguen estudiando (separados del modelo): 1260",
+    "Registros: 10733 originales -> 10732 válidos -> 9472 con empleo (base del modelo)"
+  ],
+  "n_registros": 10732,
+  "n_empleados": 9472,
+  "n_estudiando": 1260,
+  "sklearn_version": "1.9.1",
+  "fecha_entrenamiento": "2026-12-03",
+  "fuente": "datos.gob.mx · Egresados del Sistema CONALEP colocados en el sector productivo, 2025"
+}
