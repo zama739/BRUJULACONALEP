@@ -480,10 +480,8 @@ más de ${LINEA:,} al mes, pero hay carreras y sectores donde esa cifra pasa del
 5. **Groq:** convierte el resultado en un plan de carrera personalizado.
 
 ### Integrantes del equipo
-| Nombre | Matrícula |
-|---|---|
-| Angel Manuel Zamarripa Nieblas | 23020649 |
-| Jesús Antonio Acevedo Urias | 23020001 |
+- Angel Manuel Zamarripa Nieblas
+- Jesús Antonio Acevedo Urias
 
 ### ¿Quién lo usa?
 - **Estudiantes de secundaria** que están eligiendo carrera técnica.

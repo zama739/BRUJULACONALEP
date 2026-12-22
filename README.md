@@ -7,7 +7,7 @@
 | **Categoría datos.gob.mx** | Educación |
 | **Dataset** | *Egresados del Sistema CONALEP colocados en el sector productivo, 2025* (CONALEP, CSV) |
 | **Stack** | pandas · scikit-learn · Streamlit · Groq API |
-| **Integrantes** | Angel Manuel Zamarripa Nieblas (23020649) · Jesús Antonio Acevedo Urias (23020001) |
+| **Integrantes** | Angel Manuel Zamarripa Nieblas · Jesús Antonio Acevedo Urias |
 
 ## 🎯 Problema
 Cada año, miles de jóvenes eligen carrera técnica **sin saber cuánto se gana con ella**. En 2025, solo el **18%** de los egresados CONALEP colocados ganó más de **$10,000 al mes**, una cifra por encima del salario mínimo general 2026 (~$9,582 al mes, $315.04 diarios). Pero hay estados y sectores donde esa cifra es mucho mayor.
@@ -23,7 +23,7 @@ Cada año, miles de jóvenes eligen carrera técnica **sin saber cuánto se gana
   - Se detectaron empresas formales (S.A. de C.V., S. de R.L.) y se eliminó un registro con carrera inválida.
 - **Base del modelo:** 9,472 egresados con empleo.
 
-### Hallazgos para la exposición
+### Hallazgos
 - 💡 **Mecatrónica** es de las carreras que mejor pagan (33% gana más de $10,000); **Construcción**, la que menos (3%).
 - 🏭 En **industria y manufactura**, el 25% gana más de $10,000; en **negocio propio o familiar**, solo el 7%.
 - ♀️ **Brecha de género:** 20% de los hombres gana más de $10,000, contra 14% de las mujeres.
@@ -72,28 +72,6 @@ streamlit run app.py
 **GitHub → Streamlit Community Cloud:** sube todo excepto `secrets.toml` (ya está en `.gitignore`). Luego: New app → `app.py` → Advanced settings → Secrets → `GROQ_API_KEY = "gsk_..."` → Deploy.
 Si el `.pkl` no abre por la versión de scikit-learn, la app reentrena sola (~1 min).
 
-## 🎤 Guion de la exposición (4 min)
-**1. Categoría y dataset (≈40 s)**
-"Nos tocó **Educación**. Usamos el dataset oficial de **egresados CONALEP colocados en 2025**: más de 10 mil jóvenes con su carrera, plantel, empresa y sueldo. El problema es que los jóvenes eligen carrera sin saber cuánto se gana con ella, y solo **18%** de los egresados gana más de $10,000 al mes, por encima del salario mínimo (~$9,582)." *(Gráfica 4)*
-
-**2. Datos, variables y precisión (≈1 min)**
-"Al limpiar descubrimos que **1,260 'colocados' en realidad siguen estudiando**: su 'empresa' era una universidad. Los separamos. También clasificamos el sector de cada empresa a partir de su nombre. El modelo usa 7 variables: estado, plantel, carrera, género, sector, si la empresa es formal y el mes de contratación. Con un **Random Forest** logramos **87.9% de accuracy**, 5.6 puntos arriba de adivinar siempre "no" (82.3%), y cuando el modelo dice 'buen sueldo', acierta 84% de las veces." *(Gráficas 5 y 7)*
-
-**3. Hallazgos + Groq (≈50 s)**
-"Mecatrónica es de las carreras que mejor pagan y Construcción la que menos. En la industria gana bien el 25%, contra 7% en negocios familiares. Y hay una **brecha de género de 7 puntos**. Groq toma todo esto y genera un **plan de carrera personalizado**: certificaciones, a qué empresas apuntar, un plan B y cómo negociar el primer sueldo." *(Gráficas 1, 2 y 3)*
-
-**4. Demo en vivo (≈1.5 min)**
-1. Nuevo León → **Don Víctor Gómez Garza** → Mecatrónica → Industria → 🟢 **~85%**.
-2. Guanajuato → **San José** → Mecatrónica → Industria → 🟡 **~24%**. Cambiar a "Comercio y ventas" → 🔴 **~12%**. *"El mismo joven, con la misma carrera, cambia su futuro según el sector."*
-3. Mostrar la gráfica **"¿Y si...?"** y las carreras del plantel.
-4. **Generar mi plan de carrera** con Groq.
-
-**Cierre:** "Con datos abiertos e IA, un joven puede elegir su carrera con información real y no a ciegas."
-
-## ❓ Preguntas que les pueden hacer
-- **¿Por qué el accuracy no es más alto?** El sueldo viene en rangos y dos egresados con el mismo perfil pueden ganar distinto. Como solo 18% gana más de $10,000, la línea base ya es 82%; por eso también reportamos el AUC (0.88).
-- **¿Por qué pesa tanto el estado?** Refleja el mercado laboral local: en Nuevo León y San Luis Potosí hay mucha industria. También puede influir cómo reporta cada estado; por ejemplo, casi todos los registros de Jalisco aparecen en rangos bajos.
-- **¿Para qué sirve el mes?** Hay temporadas de contratación: en julio, octubre y noviembre, 21–23% de los contratados gana más de $10,000, contra 10% en marzo. Sin el mes, el modelo da 87.6%.
-- **¿Por qué quitaron a los que estudian?** Porque no tienen un empleo; su "sueldo" de $1,000–2,000 confundiría al modelo.
+## 📌 Limitaciones y mejoras
 - **Limitaciones:** solo incluye a quienes consiguieron empleo, el sueldo está en rangos y el sector se infiere del nombre de la empresa.
-- **¿Cómo lo mejorarían?** Agregando los datos de 2024 para ver tendencias y cruzando con la ENOE del INEGI para comparar contra jóvenes sin carrera técnica.
+- **Siguiente paso:** agregar los datos de 2024 para ver tendencias y cruzarlos con la ENOE del INEGI para comparar contra jóvenes sin carrera técnica.
