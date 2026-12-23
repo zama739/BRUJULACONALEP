@@ -2,6 +2,10 @@
 
 **¿Qué carrera técnica, en qué plantel y en qué tipo de empresa te da más probabilidad de ganar bien en tu primer empleo?**
 
+**[Probar la app en línea](https://brujulaconalep-mjztlswoxpdwuigwnqzpdq.streamlit.app/)**
+
+Si la página dice que la app está dormida, presiona "Yes, get this app back up!" y espera a que cargue.
+
 | | |
 |---|---|
 | **Categoría datos.gob.mx** | Educación |
